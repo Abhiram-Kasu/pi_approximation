@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="pi_approximation/pi_approximation.fsproj" />
+  <Project Path="pi_approximation_csharp/pi_approximation_csharp.csproj" />
+</Solution>
