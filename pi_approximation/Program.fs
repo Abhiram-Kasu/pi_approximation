@@ -53,8 +53,14 @@ let main argv =
         st.Restart()
         let piEstimateCSharpDouble = Approximate.ApproxDouble(numPoints)
         let elapsedCSharpDouble = st.ElapsedMilliseconds
+        st.Restart()
+        let piEstimateCppFloat = Approximate.ApproxFloatNative(numPoints) |> float
+        let elapsedCppFloat = st.ElapsedMilliseconds
+        st.Restart()
+        let piEstimateCppDouble = Approximate.ApproxDoubleNative(numPoints)
+        let elapsedCppDouble = st.ElapsedMilliseconds
         //clear current line
         Console.SetCursorPosition(0, Console.CursorTop)
-        Console.Write $"%d{numPoints} points functional: %f{piEstimateFunctional} in %d{elapsed} | imperative: %f{piEstimateImperative} in %d{elapsedImperative} ms | C# float: %f{piEstimateCSharpFloat} in %d{elapsedCSharpFloat} ms | C# double: %f{piEstimateCSharpDouble} in %d{elapsedCSharpDouble} ms"
+        Console.Write $"%d{numPoints} points functional: %f{piEstimateFunctional} in %d{elapsed} ms | imperative: %f{piEstimateImperative} in %d{elapsedImperative} ms | C# float: %f{piEstimateCSharpFloat} in %d{elapsedCSharpFloat} ms | C# double: %f{piEstimateCSharpDouble} in %d{elapsedCSharpDouble} ms | C++ float: %f{piEstimateCppFloat} in %d{elapsedCppFloat} ms | C++ double: %f{piEstimateCppDouble} in %d{elapsedCppDouble} ms    "
         
     0 // return an integer exit code
